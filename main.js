@@ -238,11 +238,10 @@ const FormManager = {
         // Manejar botones "Anterior"
         this.prevButtons.forEach(button => {
             button.addEventListener('click', () => {
-                const selectedExperience = document.querySelector('input[name="experience"]:checked');
-                if (selectedExperience.value === 'principiante') {
-                    this.goToStep(2);
-                } else {
+                if (this.currentStep !== 4) {
                     this.goToStep(this.currentStep - 1);
+                } else {
+                    this.goToStep(2);
                 }
             });
         });
